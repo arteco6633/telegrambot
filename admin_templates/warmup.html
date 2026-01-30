@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Прогрев 14 дней — Админ-панель{% endblock %}
+{% block content %}
+<h1>Прогрев: сообщения и ссылки на видео по дням</h1>
+<p>Каждый день бот отправляет пользователю одно сообщение и ссылку на видео (если указана).</p>
+{% for day in days %}
+{% set w = warmup_list[day - 1] %}
+<div class="card">
+    <h3>День {{ day }}</h3>
+    <form method="post" action="/admin/warmup/save">
+        <input type="hidden" name="day" value="{{ day }}">
+        <textarea name="message_text" placeholder="Текст сообщения для дня {{ day }}">{{ w.message_text if w else '' }}</textarea>
+        <input type="url" name="video_url" placeholder="Ссылка на видео (YouTube и т.д.)" value="{{ w.video_url or '' }}">
+        <button type="submit">Сохранить</button>
+    </form>
+</div>
+{% endfor %}
+{% endblock %}

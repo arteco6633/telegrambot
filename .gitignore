@@ -1,0 +1,24 @@
+# Env и секреты
+.env
+
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+
+# База (на сервере создаётся заново)
+bot.db
+
+# Загруженные файлы (на сервере загружаются через админку)
+uploads/*
+!uploads/.gitkeep
+
+# IDE
+.idea/
+.vscode/
+*.swp
+.DS_Store

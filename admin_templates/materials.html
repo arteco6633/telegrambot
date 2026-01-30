@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Материалы — Админ-панель{% endblock %}
+{% block content %}
+<h1>Бесплатные материалы</h1>
+<p>Эти файлы выдаются пользователю после /start.</p>
+<div class="card">
+    <h3>Добавить материал</h3>
+    <form method="post" action="/admin/materials/add" enctype="multipart/form-data">
+        <input type="text" name="name" placeholder="Название" required>
+        <textarea name="description" placeholder="Описание (подпись к файлу)"></textarea>
+        <select name="file_type" style="padding:10px; margin-bottom:10px;">
+            <option value="document">Документ</option>
+            <option value="video">Видео</option>
+            <option value="photo">Фото</option>
+        </select>
+        <input type="file" name="file" accept="*" style="margin-bottom:12px;">
+        <button type="submit">Добавить</button>
+    </form>
+</div>
+<div class="card">
+    <h3>Список материалов</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Название</th>
+                <th>Тип</th>
+                <th>Файл</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for m in materials %}
+            <tr>
+                <td>{{ m.name }}</td>
+                <td>{{ m.file_type }}</td>
+                <td>{{ m.file_path or m.file_id or '—' }}</td>
+                <td>
+                    <form method="post" action="/admin/materials/{{ m.id }}/delete" style="display:inline;">
+                        <button type="submit" class="btn btn-danger">Удалить</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="4">Материалов пока нет. Добавьте файл выше.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

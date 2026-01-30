@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Подписчики — Админ-панель{% endblock %}
+{% block content %}
+<h1>Подписчики и отписавшиеся</h1>
+<div class="card">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Telegram ID</th>
+                <th>Имя / @username</th>
+                <th>Статус</th>
+                <th>День прогрева</th>
+                <th>Подписан</th>
+                <th>Отписан</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for u in users %}
+            <tr>
+                <td>{{ u.id }}</td>
+                <td>{{ u.telegram_id }}</td>
+                <td>{{ u.first_name or '' }} {{ u.last_name or '' }} {% if u.username %}@{{ u.username }}{% endif %}</td>
+                <td>
+                    {% if u.is_active %}
+                    <span class="badge badge-success">Подписан</span>
+                    {% else %}
+                    <span class="badge badge-danger">Отписан</span>
+                    {% endif %}
+                </td>
+                <td>{{ u.current_warmup_day }} / 14</td>
+                <td>{{ u.subscribed_at.strftime('%d.%m.%Y %H:%M') if u.subscribed_at else '—' }}</td>
+                <td>{{ u.unsubscribed_at.strftime('%d.%m.%Y %H:%M') if u.unsubscribed_at else '—' }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="7">Пользователей пока нет.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

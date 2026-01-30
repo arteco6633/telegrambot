@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Тексты бота — Админ-панель{% endblock %}
+{% block content %}
+<h1>Тексты бота</h1>
+<p>Приветствие и сообщения при выдаче материала.</p>
+<div class="card">
+    <form method="post" action="/admin/texts/save" enctype="multipart/form-data">
+        <label><strong>Приветствие (сразу после /start)</strong></label>
+        <textarea name="welcome" placeholder="Привет! Рад тебя видеть...">{{ texts.get('welcome', '') }}</textarea>
+        <label><strong>Фото к приветствию</strong></label>
+        <p style="color:#666; font-size:14px; margin-bottom:8px;">Выберите картинку и нажмите «Сохранить» — она будет отправляться вместе с текстом приветствия.</p>
+        <input type="file" name="welcome_photo" accept="image/*" style="margin-bottom:12px;">
+        {% if texts.get('welcome_photo_path') %}
+        <p style="color:green; font-size:14px;">✓ Сохранено приветственное фото (файл: {{ texts.get('welcome_photo_path') }})</p>
+        {% elif texts.get('welcome_photo_file_id') %}
+        <p style="color:green; font-size:14px;">✓ Задано фото из Telegram</p>
+        {% endif %}
+        <label><strong>Перед выдачей материала</strong></label>
+        <textarea name="before_material" placeholder="Вот твой материал...">{{ texts.get('before_material', '') }}</textarea>
+        <label><strong>После выдачи материала</strong></label>
+        <textarea name="after_material" placeholder="Жди завтра первое сообщение...">{{ texts.get('after_material', '') }}</textarea>
+        <button type="submit">Сохранить</button>
+    </form>
+</div>
+{% endblock %}

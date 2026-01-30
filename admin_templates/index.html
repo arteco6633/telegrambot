@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Главная — Админ-панель{% endblock %}
+{% block content %}
+<h1>Управление ботом</h1>
+<div class="stats">
+    <div class="stat">
+        <h3>{{ total }}</h3>
+        <p>Всего пользователей</p>
+    </div>
+    <div class="stat">
+        <h3>{{ subscribed }}</h3>
+        <p>Подписаны (активны)</p>
+    </div>
+    <div class="stat">
+        <h3>{{ unsubscribed }}</h3>
+        <p>Отписались</p>
+    </div>
+</div>
+<div class="card">
+    <p>Используйте меню выше: <strong>Подписчики</strong> — список всех пользователей, <strong>Материалы</strong> — загрузка файлов для выдачи, <strong>Прогрев</strong> — тексты и ссылки на видео по дням, <strong>Тексты бота</strong> — приветствие и сообщения.</p>
+</div>
+{% endblock %}
